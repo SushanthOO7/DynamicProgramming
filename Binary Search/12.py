@@ -55,3 +55,25 @@ Target Complexity
 Time:  O(n log(sum(nums)))
 Space: O(1)
 """
+
+nums = [7, 2, 5, 10, 8]
+k = 2
+
+l = max(nums)
+r = sum(nums)
+res = r
+while l <= r:
+    m = (l + r) // 2
+    sub_a = 1
+    current_sum = 0
+    for i in nums:
+        if current_sum + i > m:
+            sub_a += 1
+            current_sum = 0
+        current_sum += i
+    if sub_a <= k:
+        res = min(res, m)
+        r = m - 1
+    else:
+        l = m + 1
+print(res)
